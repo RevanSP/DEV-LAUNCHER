@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
@@ -985,7 +985,7 @@
 
         <div class="navbar-left">
 
-          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Buka menu">
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
             <i data-lucide="menu"></i>
           </button>
 
@@ -998,7 +998,7 @@
         <div class="navbar-right">
 
 
-          <button class="icon-btn" id="themeToggle" title="Ganti tema" aria-label="Ganti tema">
+          <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
             <i data-lucide="moon" id="themeIcon"></i>
           </button>
 
@@ -1026,11 +1026,11 @@
         <div id="offline" class="banner">
           <b>
             <i data-lucide="alert-circle" style="width:15px;vertical-align:middle"></i>
-            Server launcher tidak merespons.
+            Launcher server is not responding.
           </b>
           <br>
-          Pastikan task <code>DevLauncherServer</code> berjalan.
-          Login ulang ke Windows, atau jalankan <code>setup-launcher.bat</code> lagi.
+          Make sure the <code>DevLauncherServer</code> task is running.
+          Log in to Windows again, or run <code>setup-launcher.bat</code> once more.
         </div>
 
         <!-- SERVICES -->
@@ -1055,7 +1055,7 @@
         <section class="control-panel">
           <div>
             <h3>Manage all services</h3>
-            <p>Start atau stop Apache dan MySQL sekaligus.</p>
+            <p>Start or stop Apache and MySQL at once.</p>
           </div>
 
           <div class="control-actions">
@@ -1195,8 +1195,8 @@
       );
 
       $('themeToggle').title = isDark
-        ? 'Aktifkan Light Mode'
-        : 'Aktifkan Dark Mode';
+        ? 'Switch to Light Mode'
+        : 'Switch to Dark Mode';
 
       $('themeToggle').setAttribute(
         'aria-label',
@@ -1240,12 +1240,12 @@
     ];
 
     const STATE_TEXT = {
-      RUNNING: ['Berjalan', 'ok'],
-      STOPPED: ['Mati', 'bad'],
-      START_PENDING: ['Memulai...', 'warn'],
-      STOP_PENDING: ['Menghentikan...', 'warn'],
-      NOT_INSTALLED: ['Belum terpasang', 'bad'],
-      UNKNOWN: ['Tidak diketahui', 'bad'],
+      RUNNING: ['Running', 'ok'],
+      STOPPED: ['Stopped', 'bad'],
+      START_PENDING: ['Starting...', 'warn'],
+      STOP_PENDING: ['Stopping...', 'warn'],
+      NOT_INSTALLED: ['Not installed', 'bad'],
+      UNKNOWN: ['Unknown', 'bad'],
     };
 
     let busy = false;
@@ -1279,7 +1279,7 @@
         <p class="description">${s.sub} · Port ${s.port}</p>
 
         <div class="service-footer">
-            <small id="txt-${s.key}">Memeriksa status...</small>
+            <small id="txt-${s.key}">Checking status...</small>
 
             <button class="btn toggle" id="btn-${s.key}" disabled>
                 ...
@@ -1337,7 +1337,7 @@
         const data = await res.json();
 
         if (!res.ok || !data.ok) {
-          throw new Error(data.error || 'Permintaan gagal');
+          throw new Error(data.error || 'Request failed');
         }
 
         return data;
@@ -1371,8 +1371,8 @@
         `;
 
         $('txt-' + s.key).textContent =
-          st === 'RUNNING' ? 'Service aktif' :
-            st === 'STOPPED' ? 'Service tidak aktif' :
+          st === 'RUNNING' ? 'Service active' :
+            st === 'STOPPED' ? 'Service inactive' :
               label;
 
         const btn = $('btn-' + s.key);
@@ -1424,7 +1424,7 @@
         $('badge-' + s.key).className = 'status-badge bad';
         $('badge-' + s.key).textContent = 'Offline';
 
-        $('txt-' + s.key).textContent = 'Tidak dapat terhubung';
+        $('txt-' + s.key).textContent = 'Unable to connect';
         $('btn-' + s.key).disabled = true;
       });
 
@@ -1475,8 +1475,8 @@
 
       toast(
         action === 'start'
-          ? 'Menyalakan services...'
-          : 'Mematikan services...'
+          ? 'Starting services...'
+          : 'Stopping services...'
       );
 
       SERVICES.forEach((s) => {
@@ -1494,13 +1494,13 @@
         render(data);
 
         toast(
-          (data.messages || []).join(' · ') || 'Selesai.'
+          (data.messages || []).join(' · ') || 'Done.'
         );
 
       } catch (e) {
         busy = false;
 
-        toast('Gagal: ' + e.message);
+        toast('Failed: ' + e.message);
 
         refresh();
 
@@ -1524,7 +1524,7 @@
 
     $('refreshBtn').addEventListener('click', () => {
       refresh();
-      toast('Memperbarui status...');
+      toast('Refreshing status...');
     });
 
     ['linkPma', 'linkLocal'].forEach(id => {
